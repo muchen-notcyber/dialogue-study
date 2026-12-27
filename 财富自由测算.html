@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不靠工资，需要多少？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#153c39;font:16px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1100px;width:93%;margin:24px auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin:18px 0}.panel,.hero{padding:24px;border:1px solid #d6dfd9;border-radius:18px;background:#fffefa}.hero{background:#153f3b;color:white}.hero small{color:#c9e1d7}.hero strong{font-size:clamp(25px,3vw,37px);color:#ffda88;display:block}small,label{color:#526965;font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px)}h2{font-size:20px}h3{font-size:17px}p{margin:10px 0}.inputs,.compare{display:grid;grid-template-columns:1fr 1fr;gap:13px}.inputs{margin:18px 0}.inputs label{display:block}input,button{font:inherit;color:inherit;border:1px solid #ccd7ce;border-radius:9px;padding:9px}input{display:block;width:100%;font-size:17px;font-weight:700;color:#163f39;margin-top:3px;background:#fbfcf9}button{cursor:pointer;background:#e1efe5;border:none}button:hover{background:#c7e0d2}.compare div{border-radius:13px;background:#edf4ee;padding:14px}.compare b{display:block;font-size:19px}.sp{margin-top:15px}a{color:#166555}summary{cursor:pointer;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px 2px;border-bottom:1px solid #dee6df;text-align:right}td:first-child,th:first-child{text-align:left}svg{width:100%;display:block}#notice{color:#ac4c1c}#strategy{background:#ffedc6;padding:14px;border-radius:10px}#status{font-size:13px;letter-spacing:1px;color:#99521c}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel,.hero{padding:16px}.inputs,.compare{gap:10px}main{margin:14px auto}small,label{font-size:13px}.compare b{font-size:16px}}
+</style>
+<main><header><div><span id="status">27 → 30 岁 · 工资 1 万 · 存款 10 万 · 无债务</span><h1>不靠工资，需要多少？</h1></div><a href="开始学习.html">返回财富课</a></header>
+<div class="layout"><section class="panel"><div class="row"><h2>你的现金流</h2><button id="reset">恢复示例</button></div>
+<small>按今天的人民币购买力填写。先假设收入为税后，距离 30 岁整三年，从 10 万存款中先留 3 万应急，示例长期本金 7 万。生活费含房租、社保医疗、搬家与年均大额支出。数据只在本页计算，不保存。</small>
+<form autocomplete="off" id="form"><div class="inputs">
+<label>每月税后劳动收入 · 元<input type="number" required min="0" max="100000000" value="10000"></label>
+<label>每月实际总支出 · 元<input type="number" required min="0" max="100000000" value="5000"></label>
+<label>长期可投资资产 · 万元<input type="number" required min="0" max="10000000" value="7" step="0.01"></label>
+<label>每月目标生活费 · 元<input type="number" required min="1" max="100000000" value="5000"></label>
+<label>持续非工资净收入 · 元/月<input type="number" required min="0" max="100000000" value="0"></label>
+<label>想在几年后达标<input type="number" min="1" max="80" value="3" required></label>
+<label>积累期年实际收益率 %<input type="number" required min="-10" max="15" step="0.1" value="0"></label>
+<label>首年提取率 %<input type="number" required min="0.5" max="10" step="0.1" value="3"></label>
+</div></form>
+<p id="notice" role="alert"></p>
+<details open><summary>避免多算资产、少算支出</summary>
+<p>① 留出应急金和近期大额用款，剔除不打算变现的自住房。月支出包括还贷和年度开销的月均值。</p>
+<p>② 目标生活费包括未来住房、医保、照护、税费等。若贷款到时仍未还清，计入月供。负债已从资产中一次性清偿的，别再重复算月供。</p>
+<p>③ 非工资收入只算现在就有、未来仍能持续的税后净额。已计入投资资产的利息、分红不要重复加。晚年才领取的养老金暂不计入。</p></details>
+<small>默认把全部正结余在月末投入。若实际做不到，请把无法投入的部分并入支出。收益率已扣除通胀、税费和成本。</small></section>
+<section id="results" aria-live="polite"></section></div>
+<section class="panel"><h2>换城市，生活费会差多少？</h2><p>以下固定按月到手 1 万、长期本金 7 万，另留 3 万应急、无其他收入、实际收益为零、未来 36 个月连续有收入、提取率 3% 演示。点击任意档，更新上方表单。</p><table><tr><th>月开销</th><th>三年长期本金</th><th>目标本金</th><th>首年月均</th></tr><tr><td><button onclick="scenario(4000)">4,000 元</button></td><td>28.6 万</td><td>160 万</td><td>715 元</td></tr><tr><td><button onclick="scenario(5000)">5,000 元</button></td><td>25 万</td><td>200 万</td><td>625 元</td></tr><tr><td><button onclick="scenario(6000)">6,000 元</button></td><td>21.4 万</td><td>240 万</td><td>535 元</td></tr></table><p>如果工作不稳定，可先把过去 12 个月真实到账总额除以 12，空档期按零计入。若还没有应急金，先从结余中留出这笔钱，再看能长期投入多少。</p></section><section class="panel sp"><h2>计算边界与资料</h2>
+<p>目标本金 = 每年需要由资产承担的开销 ÷ 首年提取率。积累期按月复利、固定实际结余测算。图中本金线是测算门槛，未模拟退休后的实际提款、市场回撤和长寿风险。</p>
+<p>提取率与投资收益率是两个独立假设。3% 只是演示输入，不保证本金不变或终身够用。越早停止工作，需要覆盖的年限可能越长。模型未考虑收入跳变、汇率和债务到期。调整数字可看不同情境。</p>
+<a href="https://www.morningstar.com/retirement/how-much-can-you-safely-withdraw-if-you-retire-early">Morningstar · 提前退休提取率研究</a>　<a href="https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/">CFPB · 应急储备</a>　<a href="https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/pay-credit-cards-or-other-high-interest">Investor.gov · 高息债务</a>
+</section></main>
+<script>
+const el=id=>document.getElementById(id),form=el('form'),out=el('results')
+const num=n=>Math.round(n).toLocaleString('zh-CN'),wan=n=>+(n/10000).toFixed(2)+' 万',term=m=>m===0?'本金已达标':!isFinite(m)?'80 年内未达标':(m>=12?Math.floor(m/12)+' 年 ':'')+(m%12?m%12+' 个月':'')
+function scenario(v){form.reset();form.elements[1].value=form.elements[3].value=v;form.oninput();scrollTo(0,0)}
+function display(){
+out.innerHTML=''
+if(!form.checkValidity()){el('notice').textContent='请填写所有数字并检查取值范围。';return}
+const [income,cost,capital,life,fixed,years,r,w]=[...form.querySelectorAll('input')].map(i=>+i.value)
+const asset=capital*1e4,flow=income+fixed-cost,need=Math.max(0,life-fixed),goal=need*1200/w,rm=(1+r/100)**(1/12)-1
+const future=(m,rate=rm,monthly=flow,initial=asset)=>initial*(1+rate)**m+monthly*(rate?Math.expm1(m*Math.log1p(rate))/rate:m)
+function until(monthly=flow,target=goal,rate=rm){
+if(asset>=target)return 0
+if(monthly<0)return Infinity
+for(let m=1;m<=960;m++)if(future(m,rate,monthly)>=target-1e-6)return m
+return Infinity}
+let m=until(),needed=Math.max(0,Math.ceil((goal-future(years*12,rm,0))/future(years*12,rm,1,0)-1e-7))
+el('notice').textContent=flow<0?'当前现金流为负，先处理每月缺口。暂停推算达标时间。':w>4||r>5?'你设置了较高的提取率或实际收益率。建议也看低收益、低提取情境。':''
+let guidance=flow<0?'每月缺口 '+num(-flow)+' 元。先让现金流转正，再评估长期积累。':goal===0?'持续收入在假设中已覆盖生活费。仍需准备收入中断和意外支出的缓冲。':asset>=goal?'已超过测算门槛。停止工作前仍需核对债务、保障、税费和市场下跌风险。':'若想在 '+years+' 年内达标，估算每月需投入 '+num(needed)+' 元。'+(needed>flow?'还差 '+num(needed-flow)+' 元/月。':'当前结余在这组假设下已满足要求。')
+out.innerHTML='<div class="hero"><div class="row"><div><small>目标本金</small><strong>'+wan(goal)+'</strong></div><div><small>按当前结余积累</small><strong>'+(flow<0?'暂不估算':term(m))+'</strong></div></div><p>每月结余 '+num(flow)+' 元　·　每年由资产承担 '+num(need*12)+' 元</p></div><div class="panel sp"><p id="strategy">'+guidance+'</p><h3>本金还差 '+wan(Math.max(0,goal-asset))+'</h3><div id="chart"></div></div>'
+if(flow<0||goal===0)return
+const amount=future(years*12), startNeeded=Math.max(0,(goal-future(years*12,rm,flow,0))/(1+rm)**(years*12)), estimated=amount*w/1200, labor=Math.max(0,need-estimated)
+out.insertAdjacentHTML('beforeend','<div class="panel sp"><h2>'+years+' 年后的钱能做什么？</h2><div class="compare sp"><div><small>预计可积累</small><b>'+wan(amount)+'</b></div><div><small>若直接花本金，约能覆盖</small><b>'+(amount/need).toFixed(1)+' 个月</b></div><div><small>按提取率折算首年月均</small><b>'+num(estimated)+' 元</b></div><div><small>届时每月仍需劳动收入</small><b>'+num(labor)+' 元</b></div></div><p>按当前结余，要在 '+years+' 年内达标，今天需要约 '+wan(startNeeded)+' 可投资本金。保持现有起点和开销，则需要月均税后劳动收入约 '+num(Math.max(0,needed+cost-fixed))+' 元。</p><small>直接花本金和长期按比例提取是两种不同用途，不能相加。直接花本金按未来实际收益为零计算，未为突发事件另留余量。</small></div>')
+let h=Math.min(80,Math.max(years,isFinite(m)?Math.ceil(m/12):years)),cap=Math.max(goal,future(h*12),asset,1),y=v=>175-145*v/cap
+let path=Array.from({length:h*12+1},(_,i)=>(i?'L':'M')+(18+490*i/(h*12)).toFixed(1)+' '+y(future(i)).toFixed(1)).join('')
+el('chart').innerHTML='<svg viewBox="0 0 530 210" role="img" aria-label="绿色为预计资产，橙色虚线为目标本金"><path stroke="#c6d6cd" d="M18 175H508"/><path stroke="#bc7429" stroke-width="2" stroke-dasharray="8 6" d="M18 '+y(goal)+'H508"/><path fill="none" stroke="#1a7962" stroke-width="4" d="'+path+'"/><g fill="#405d58" font-size="16"><text x="18" y="201">现在</text><text x="508" y="201" text-anchor="end">'+h+' 年后</text><text x="508" y="'+(y(future(h*12))-9)+'" text-anchor="end">'+wan(future(h*12))+'</text></g></svg><small>绿线为预计资产，橙色虚线为目标本金。每年收益相同只用于演示。</small>'
+let cut=Math.min(1000,cost,life),variants=[['每月多赚并投入 2,000 元',until(flow+2000)],['现在和未来每月均少花 '+num(cut)+' 元',until(flow+cut,Math.max(0,need-cut)*1200/w)],['积累期实际收益为 0%',until(flow,goal,0)],['长期支出增加 20%',until(flow,Math.max(0,life*1.2-fixed)*1200/w)]]
+out.insertAdjacentHTML('beforeend','<div class="panel sp"><h2>只改变一件事</h2><div class="compare sp">'+variants.map(([s,t])=>'<div><small>'+s+'</small><b>'+term(t)+'</b></div>').join('')+'</div><h3 class="sp">同样的生活费，换提取率</h3><table><tr><th>首年提取率</th><th>目标本金</th><th>积累时间</th></tr>'+[2.5,3,3.5].map(k=>'<tr><td>'+k+'%</td><td>'+wan(need*1200/k)+'</td><td>'+term(until(flow,need*1200/k))+'</td></tr>').join('')+'</table><small>情境比较，不代表可持续提取的保证。</small></div>')
+}
+form.oninput=()=>{el('status').textContent='自定义测算 · 修改未保存';display()}
+form.onsubmit=e=>e.preventDefault()
+el('reset').onclick=()=>{form.reset();el('status').textContent='27 → 30 岁 · 工资 1 万 · 存款 10 万 · 无债务';display()}
+display()
+</script></html>
+
